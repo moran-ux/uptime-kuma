@@ -8,7 +8,7 @@ const wsOnly = {
     enforce: "pre",
     transform(code, id) {
         if (id.split("?")[0].endsWith("/src/mixins/socket.js")) {
-            return code.replace("socket = io(url, {", "socket = io(url, {\n transports: [\"websocket\"],");
+            return code.replace("socket = io(url, {", "socket = io(undefined, {\n transports: [\"websocket\"],");
         }
         return null;
     },
